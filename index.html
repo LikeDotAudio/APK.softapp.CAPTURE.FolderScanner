@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folder Scanner & Library Classifier</title>
+    <style>
+        :root {
+            --bg-color: #0e1217;
+            --panel-bg: #181e26;
+            --accent-color: #f4902c;
+            --text-color: #e6edf3;
+            --muted-text: #8b949e;
+            --border-color: #30363d;
+        }
+        body {
+            margin: 0;
+            padding: 24px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+        .header-icon {
+            font-size: 36px;
+            background: rgba(244, 144, 44, 0.15);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--accent-color);
+        }
+        .header-title {
+            margin: 0;
+            font-size: 24px;
+            color: #ffffff;
+        }
+        .header-subtitle {
+            margin: 4px 0 0 0;
+            color: var(--muted-text);
+            font-size: 14px;
+        }
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--muted-text);
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: #0d1117;
+            color: #ffffff;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .file-tree {
+            margin-top: 16px;
+            font-family: monospace;
+            font-size: 13px;
+            background: #0d1117;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .file-item {
+            padding: 4px 0;
+            color: #a5d6ff;
+        }
+        .badge {
+            background: var(--accent-color);
+            color: #000;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">📂</div>
+            <div>
+                <h1 class="header-title">Folder Scanner & Library Classifier</h1>
+                <p class="header-subtitle">Fast multithreaded directory tree scanner, file sorter, and sidecar generator</p>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="form-group">
+                <label for="scan-path">Scan Directory Path</label>
+                <input type="text" id="scan-path" value="APK:DOCKERS/APK:audio:WebPortal/APK:Softapps/" />
+            </div>
+            <div class="form-group">
+                <label for="scan-mode">Classification Mode</label>
+                <select id="scan-mode">
+                    <option value="deep">Deep Multithreaded Inspection (Sidecar Generation)</option>
+                    <option value="quick">Quick File Sorter & Taxonomy Map</option>
+                    <option value="audio">Audio & Sample Library Indexing</option>
+                </select>
+            </div>
+            <button class="btn" id="start-scan-btn">Start Directory Scan</button>
+        </div>
+        <div class="panel">
+            <label>Discovered Tree & Classification Results</label>
+            <div class="file-tree" id="results-tree">
+                <div class="file-item">📁 APK:Softapps/AUDIO.Sampler <span class="badge">AUDIO</span></div>
+                <div class="file-item">📁 APK:Softapps/CAPTURE.FolderScanner <span class="badge">INGEST</span></div>
+                <div class="file-item">📁 APK:Softapps/CAPTURE.Image <span class="badge">INGEST</span></div>
+                <div class="file-item">📁 APK:Softapps/EDITORS.CAD.Like.audio <span class="badge">CAD</span></div>
+                <div class="file-item">📁 APK:Softapps/DATABASE.Microphones.Like.audio <span class="badge">DB</span></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('start-scan-btn').onclick = function() {
+            const tree = document.getElementById('results-tree');
+            tree.innerHTML = '<div class="file-item" style="color: #f4902c;">Scanning directory tree... Please wait.</div>';
+            setTimeout(() => {
+                tree.innerHTML = `
+                    <div class="file-item">📁 APK:Softapps/AUDIO.Lenses <span class="badge">AUDIO</span></div>
+                    <div class="file-item">📁 APK:Softapps/AUDIO.Mixer <span class="badge">AUDIO</span></div>
+                    <div class="file-item">📁 APK:Softapps/CAPTURE.Czur-Fast-Capture <span class="badge">CAPTURE</span></div>
+                    <div class="file-item">📁 APK:Softapps/CAPTURE.FolderScanner <span class="badge">SCANNER</span></div>
+                    <div class="file-item">📁 APK:Softapps/CAPTURE.Image <span class="badge">SCANNER</span></div>
+                    <div class="file-item">📁 APK:Softapps/CAPTURE.OCR <span class="badge">CAPTURE</span></div>
+                    <div class="file-item">📁 APK:Softapps/CAPTURE.Schematics <span class="badge">CAPTURE</span></div>
+                    <div class="file-item" style="color: #7ee787;">✓ Scan Complete: 93 softapp directories indexed.</div>
+                `;
+            }, 800);
+        };
+    </script>
+</body>
+</html>
