@@ -9,6 +9,6 @@ Nothing builds here (no `Cargo.toml`). Stage 1 builds and tests in Scanalyzer's 
 - **A node** — copied with the Softapps tree into WEB.Frontend-Assets and Storage-Portal (`DATABASE.server.SQL`) images; the root `.dockerignore` keeps softapp `*.py` out.
 
 ## Not automated
-Keeping these copies identical to the Scanalyzer originals (a fix lands in both by hand, as LOOSE-capture-capture-folderscanner-main did); building the binaries; the root submodule bump.
+Keeping these copies identical is `SCANALYZER.Like.audio/01_CAPTURES/sync_copies.py --check` (run by the root `scanalyzer.yml`) fails on any drift from the Scanalyzer originals; `--write` copies them over; this file does not do it. Building the binaries; the root submodule bump.
 
 Repository: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.FolderScanner`

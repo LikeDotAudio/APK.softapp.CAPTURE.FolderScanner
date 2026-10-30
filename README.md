@@ -31,7 +31,7 @@ Checked on 2026-10-30: `folder_scanner_rs` builds and catalogues a scratch tree 
 ## 🚀 Usage & Integration
 * **Web Portal Entry**: none of its own (no `app` key in `display.json`); the catalog is browsed through Scanalyzer.Like.audio.
 * **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.CAPTURE.FolderScanner
-* **Also linked as**: `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FolderScanner` (symlink). To change behaviour, edit the Scanalyzer copies.
+* **Also linked as**: `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FolderScanner` (symlink). To change behaviour, edit the Scanalyzer copies, then run `python3 01_CAPTURES/sync_copies.py --write` there (the root `scanalyzer.yml` runs `--check`).
 
 Typical order: `merge_split_folders.py --dry-run …` (only for split exports) → `apkaudio_folder_scanner <dir> <catalog.json>` → `sidecar_generator.py <dir>` → `ocr_sidecar.py <dir>`.
 

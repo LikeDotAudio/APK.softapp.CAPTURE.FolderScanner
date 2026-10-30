@@ -15,4 +15,4 @@ Every source here is a byte-identical copy of a Scanalyzer file (`SCANALYZER_SUI
 ## Where it falls short
 - The stage-1 directory walk itself is one sequential `walkdir` iterator.
 - Soft Apps Law 1: `display.json` has no `app`; `index.html` is a separate browser page it does not point at. The declared topic carries nothing.
-- Soft Apps Law 3: the files are second copies; nothing checks they stay identical to the originals.
+- Soft Apps Law 3: the files are second copies; `SCANALYZER.Like.audio/01_CAPTURES/sync_copies.py --check` (run by the root `scanalyzer.yml`) fails on any drift from the Scanalyzer originals; `--write` copies them over.
