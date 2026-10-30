@@ -13,4 +13,4 @@ Is `CAPTURE.FolderScanner` deployed? Written by `.apk.scripts/smoke.py` from the
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/CAPTURE/CAPTURE.FolderScanner`
 
-<!-- smoke:sig 135921f64786 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig be56c0d5bf7f since 2026-10-30 12:51 EDT -->
