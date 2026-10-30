@@ -46,3 +46,7 @@ Typical order: `merge_split_folders.py --dry-run …` (only for split exports) �
 6. **Keep going on errors.** Unreadable directory entries are skipped by the walk, a file that fails is counted as an error and the batch continues, and a catalog that cannot be written is a named error (`main.rs`, `sidecar_generator.py`).
 
 Against doctrine: `index.html` shows a fabricated scan result, which *Refusal over fabrication* (`APK:Documentation/🏛Philosophy/Doctrine/`) forbids; and the stage-1 and stage-2 skip rules drop **every** `.json` file, not only sidecars, so JSON in a corpus is never catalogued although the header says only sidecar suffixes are excluded.
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
