@@ -20,7 +20,7 @@ No build file. Every source here is a byte-identical copy of a file in **Scanaly
 | `sidecar_generator.py` | `PROCESSORS.sidecar_tools/sidecar_generator.py` | **Stage 2.** `python3 sidecar_generator.py <TARGET_DIR>`: for every file under the target (16 worker threads), writes `<file>.exif.json` beside images (size, mtime, tokens, dimensions, mode, decoded EXIF) or `<file>.meta.json` beside everything else. A sidecar newer than its source is left alone. Needs Pillow. |
 | `merge_split_folders.py` | `PROCESSORS.sidecar_tools/merge_split_folders.py` | **Intake, before stage 1.** `python3 merge_split_folders.py [--inner NAME] [--dry-run] <pattern> <target>` merges a corpus that arrived split across many sibling folders (e.g. a Google Takeout). **Destructive:** moves files, deletes drained folders, and on a name collision keeps the larger file. Run `--dry-run` first. |
 | `file_sorter.rs` | `graphics_suite_rs/src/file_sorter.rs` (binary `apkaudio_graphics_suite`) | `FileSorter::index_and_sort(dir, sort_key)`: walks a folder, builds an in-memory sidecar per file (file, plugin, OCR, image, metadata tags — calling the CAD, CDR, DOCX, DXF, PSD and WordPress plugins), groups records by tag and benchmarks sorts. Reached by `apkaudio_graphics_suite index-sort --dir <DIR> [--sort-by size]` and by `GET /api/catalog` on the graphics-suite server (default `127.0.0.1:26303`), which walks the server's `--scan-root`. |
-| `index.html` | — | A static demo page: the "Start Directory Scan" button waits 800 ms and prints a hard-coded list ("93 softapp directories indexed"). It scans nothing and `display.json` does not point at it. |
+| `index.html` | — | A browser page: pick a folder (`<input webkitdirectory>`) and "Start Directory Scan" lists its sub-folders with their file counts, badged by the name's family prefix, all counted from the picked files. It writes no sidecars, and `display.json` does not point at it. |
 
 Checked on 2026-10-30: `folder_scanner_rs` builds and catalogues a scratch tree correctly; `sidecar_generator.py` writes `.meta.json` recursively; `merge_split_folders.py --help` matches the usage above; `cargo check` of `graphics_suite_rs` passes.
 
@@ -45,7 +45,7 @@ Typical order: `merge_split_folders.py --dry-run …` (only for split exports) �
 5. **Destructive tools say so and offer a dry run.** The merger moves and deletes by design, because the export will not fit twice, and ships `--dry-run` (`merge_split_folders.py`).
 6. **Keep going on errors.** Unreadable directory entries are skipped by the walk, a file that fails is counted as an error and the batch continues, and a catalog that cannot be written is a named error (`main.rs`, `sidecar_generator.py`).
 
-Against doctrine: `index.html` shows a fabricated scan result, which *Refusal over fabrication* (`APK:Documentation/🏛Philosophy/Doctrine/`) forbids; and the stage-1 and stage-2 skip rules drop **every** `.json` file, not only sidecars, so JSON in a corpus is never catalogued although the header says only sidecar suffixes are excluded.
+Against doctrine: the stage-1 and stage-2 skip rules drop **every** `.json` file, not only sidecars, so JSON in a corpus is never catalogued although the header says only sidecar suffixes are excluded.
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)

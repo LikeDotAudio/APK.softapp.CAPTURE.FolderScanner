@@ -122,51 +122,70 @@
             <div class="header-icon">📂</div>
             <div>
                 <h1 class="header-title">Folder Scanner & Library Classifier</h1>
-                <p class="header-subtitle">Fast multithreaded directory tree scanner, file sorter, and sidecar generator</p>
+                <p class="header-subtitle">Pick a folder: its sub-folders are counted here, in the browser. The sidecar walk itself is <code>main.rs</code> / <code>sidecar_generator.py</code>.</p>
             </div>
         </div>
         <div class="panel">
             <div class="form-group">
-                <label for="scan-path">Scan Directory Path</label>
-                <input type="text" id="scan-path" value="APK:PODS/POD:APK_THIN/APK:web:Frontend-Assets/SRC/APK:Softapps/" />
+                <label for="scan-dir">Folder to scan</label>
+                <!-- the browser only reads what the user hands it: no server path, no guessed target -->
+                <input type="file" id="scan-dir" webkitdirectory directory multiple />
             </div>
-            <div class="form-group">
-                <label for="scan-mode">Classification Mode</label>
-                <select id="scan-mode">
-                    <option value="deep">Deep Multithreaded Inspection (Sidecar Generation)</option>
-                    <option value="quick">Quick File Sorter & Taxonomy Map</option>
-                    <option value="audio">Audio & Sample Library Indexing</option>
-                </select>
-            </div>
-            <button class="btn" id="start-scan-btn">Start Directory Scan</button>
+            <button class="btn" id="start-scan-btn" disabled>Start Directory Scan</button>
         </div>
         <div class="panel">
-            <label>Discovered Tree & Classification Results</label>
+            <label>Discovered folders</label>
             <div class="file-tree" id="results-tree">
-                <div class="file-item">📁 APK:Softapps/AUDIO.Sampler <span class="badge">AUDIO</span></div>
-                <div class="file-item">📁 APK:Softapps/CAPTURE.FolderScanner <span class="badge">INGEST</span></div>
-                <div class="file-item">📁 APK:Softapps/CAPTURE.Image <span class="badge">INGEST</span></div>
-                <div class="file-item">📁 APK:Softapps/EDITORS.CAD.Like.audio <span class="badge">CAD</span></div>
-                <div class="file-item">📁 APK:Softapps/DATABASE.Microphones.Like.audio <span class="badge">DB</span></div>
+                <div class="file-item" style="color: var(--muted-text);">Nothing scanned yet — choose a folder above.</div>
             </div>
         </div>
     </div>
     <script>
-        document.getElementById('start-scan-btn').onclick = function() {
-            const tree = document.getElementById('results-tree');
-            tree.innerHTML = '<div class="file-item" style="color: #f4902c;">Scanning directory tree... Please wait.</div>';
-            setTimeout(() => {
-                tree.innerHTML = `
-                    <div class="file-item">📁 APK:Softapps/AUDIO.Lenses <span class="badge">AUDIO</span></div>
-                    <div class="file-item">📁 APK:Softapps/AUDIO.Mixer <span class="badge">AUDIO</span></div>
-                    <div class="file-item">📁 APK:Softapps/CAPTURE.Czur-Fast-Capture <span class="badge">CAPTURE</span></div>
-                    <div class="file-item">📁 APK:Softapps/CAPTURE.FolderScanner <span class="badge">SCANNER</span></div>
-                    <div class="file-item">📁 APK:Softapps/CAPTURE.Image <span class="badge">SCANNER</span></div>
-                    <div class="file-item">📁 APK:Softapps/CAPTURE.OCR <span class="badge">CAPTURE</span></div>
-                    <div class="file-item">📁 APK:Softapps/CAPTURE.Schematics <span class="badge">CAPTURE</span></div>
-                    <div class="file-item" style="color: #7ee787;">✓ Scan Complete: 93 softapp directories indexed.</div>
-                `;
-            }, 800);
+        // Refusal over fabrication: every line below is counted from the files the user picked.
+        const input = document.getElementById('scan-dir');
+        const button = document.getElementById('start-scan-btn');
+        const tree = document.getElementById('results-tree');
+
+        function line(text, badge, color) {
+            const div = document.createElement('div');
+            div.className = 'file-item';
+            if (color) div.style.color = color;
+            div.textContent = text;
+            if (badge) {
+                const b = document.createElement('span');
+                b.className = 'badge';
+                b.textContent = badge;
+                div.appendChild(b);
+            }
+            return div;
+        }
+
+        input.addEventListener('change', () => { button.disabled = input.files.length === 0; });
+
+        button.onclick = function() {
+            const files = Array.from(input.files);
+            tree.replaceChildren();
+            if (files.length === 0) {
+                tree.appendChild(line('No folder chosen — nothing scanned.', null, 'var(--muted-text)'));
+                return;
+            }
+            // webkitRelativePath = "<picked>/<sub>/.../<file>": group by the first sub-folder
+            const root = files[0].webkitRelativePath.split('/')[0];
+            const perFolder = new Map();
+            let loose = 0;
+            for (const f of files) {
+                const parts = f.webkitRelativePath.split('/');
+                if (parts.length <= 2) { loose++; continue; }
+                perFolder.set(parts[1], (perFolder.get(parts[1]) || 0) + 1);
+            }
+            const names = Array.from(perFolder.keys()).sort((a, b) => a.localeCompare(b));
+            for (const name of names) {
+                // the family is the name's prefix before the first dot (CAPTURE.OCR -> CAPTURE), when it has one
+                const family = name.includes('.') ? name.split('.')[0] : null;
+                tree.appendChild(line(`📁 ${root}/${name} — ${perFolder.get(name)} file(s)`, family));
+            }
+            if (loose) tree.appendChild(line(`📄 ${loose} file(s) directly in ${root}/`));
+            tree.appendChild(line(`✓ Scanned ${files.length} file(s) in ${names.length} sub-folder(s) of ${root}/.`, null, '#7ee787'));
         };
     </script>
 </body>
