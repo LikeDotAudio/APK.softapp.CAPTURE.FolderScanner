@@ -19,13 +19,14 @@ Until 2026-10-30 this repository held byte-identical copies of Scanalyzer source
 ### What is still here
 | File | What it is |
 |---|---|
-| `display.json` | Launch-grid manifest (Scanalyzer `1 · Scan`, stage 10), no `app`/`entry`: the OS walker lists the folder as a folder app. |
+| `display.json` | Launch-grid manifest (Scanalyzer `1 · Scan`, stage 10): `entry: index.html`, a description of what the page does. No `topic` (it publishes nothing), no `kind`/`class`/`autostart`. |
 | `index.html` | A browser page of its own (not a copy): pick a folder and it lists the sub-folders with their file counts, badged by family prefix. `SOFTAPPS.Launcher/index.html` opens it as "Folder-ScanAnalyzer". It writes nothing. |
+| `folderCount.js` | The page's counting rule, pure (no DOM): `FolderCount.countFolders(paths)`. Tested by `node --test tests/*.test.js`. |
 
-`display.json` declares topic `APK.audio/Gui/Display/SCANALIZER_Extractor_FolderScanner`; nothing here publishes on the bus.
+Nothing here publishes on the bus.
 
 * **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.CAPTURE.FolderScanner
-* **Also linked as**: `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FolderScanner` (symlink to this folder).
+* **Also linked as**: The Scanalyzer repo still links this folder in as the symlink `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FolderScanner`. That link is Scanalyzer's to remove (handoff filed 2026-10-30); this page needs no other repo's path — the Launch Pad reaches it by its own `display.json`.
 
 ## 📚 Documentation
 The wiki — principles, architecture, delivery — starts at [Documentation/README.md](Documentation/README.md).

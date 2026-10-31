@@ -1,13 +1,10 @@
 {
   "id": "SCANALIZER_Extractor_FolderScanner",
-  "name": "Folder Scanner & Library Classifier",
-  "icon": "\ud83d\udd0d",
+  "name": "Folder Scanner",
+  "icon": "🔍",
   "group": "Scanalyzer",
-  "subGroup": "1 \u00b7 Scan",
+  "subGroup": "1 · Scan",
   "stage": "10",
-  "kind": "extractor",
-  "class": "execution",
-  "description": "EXECUTION: DEVICE UNDER TEST \u2014 Directory tree scanner (one walk, rayon-parallel per-file pass and name sort), file sorter, and sidecar generator.",
-  "topic": "APK.audio/Gui/Display/SCANALIZER_Extractor_FolderScanner",
-  "autostart": false
+  "entry": "index.html",
+  "description": "A browser-side sub-folder counter: pick a folder and it lists each sub-folder with its file count, badged by family prefix (CAPTURE.OCR -> CAPTURE). Reads only the files you hand it, writes nothing, talks to nothing. The real folder scanner, file sorter and sidecar tools live in SCANALYZER.Like.audio."
 }

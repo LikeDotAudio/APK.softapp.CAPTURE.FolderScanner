@@ -1,7 +1,7 @@
 # Architecture — CAPTURE.FolderScanner
 
 ## Use
-There is nothing to build or run here. The functions this repository used to copy run inside the Scanalyzer:
+Nothing to build: `index.html` (with `folderCount.js`) is served as is. The functions this repository used to copy run inside the Scanalyzer:
 
 | Was here | Lives at (under `PODS/POD.THIN/Softapps/`) | How it runs |
 |---|---|---|
@@ -13,8 +13,9 @@ There is nothing to build or run here. The functions this repository used to cop
 ## Files
 | File | What it is |
 |---|---|
-| `display.json` | Launch-grid manifest (Scanalyzer `1 · Scan`, stage 10); no `app`. Topic `APK.audio/Gui/Display/SCANALIZER_Extractor_FolderScanner`, on which nothing publishes. |
+| `display.json` | Launch-grid manifest (Scanalyzer `1 · Scan`, stage 10): `entry: index.html`, a description of what the page does. No `topic` (it publishes nothing), no `kind`/`class`/`autostart`. |
 | `index.html` | A browser page of its own (not a copy): pick a folder and it lists the sub-folders with their file counts, badged by family prefix. `SOFTAPPS.Launcher/index.html` opens it as "Folder-ScanAnalyzer". It writes nothing. |
+| `folderCount.js` | The page's counting rule, pure (no DOM): `FolderCount.countFolders(paths)`. Tested by `node --test tests/*.test.js`. |
 | `README.md` | The pointer. |
 
-Also reachable as the symlink `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FolderScanner`.
+The Scanalyzer repo still links this folder in as the symlink `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FolderScanner`. That link is Scanalyzer's to remove (handoff filed 2026-10-30); this page needs no other repo's path — the Launch Pad reaches it by its own `display.json`.

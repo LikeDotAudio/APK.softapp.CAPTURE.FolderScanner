@@ -140,6 +140,7 @@
             </div>
         </div>
     </div>
+    <script src="folderCount.js"></script>
     <script>
         // Refusal over fabrication: every line below is counted from the files the user picked.
         const input = document.getElementById('scan-dir');
@@ -169,23 +170,13 @@
                 tree.appendChild(line('No folder chosen — nothing scanned.', null, 'var(--muted-text)'));
                 return;
             }
-            // webkitRelativePath = "<picked>/<sub>/.../<file>": group by the first sub-folder
-            const root = files[0].webkitRelativePath.split('/')[0];
-            const perFolder = new Map();
-            let loose = 0;
-            for (const f of files) {
-                const parts = f.webkitRelativePath.split('/');
-                if (parts.length <= 2) { loose++; continue; }
-                perFolder.set(parts[1], (perFolder.get(parts[1]) || 0) + 1);
-            }
-            const names = Array.from(perFolder.keys()).sort((a, b) => a.localeCompare(b));
-            for (const name of names) {
-                // the family is the name's prefix before the first dot (CAPTURE.OCR -> CAPTURE), when it has one
-                const family = name.includes('.') ? name.split('.')[0] : null;
-                tree.appendChild(line(`📁 ${root}/${name} — ${perFolder.get(name)} file(s)`, family));
+            // webkitRelativePath = "<picked>/<sub>/.../<file>": counted by folderCount.js
+            const { root, folders, loose } = FolderCount.countFolders(files.map(f => f.webkitRelativePath));
+            for (const f of folders) {
+                tree.appendChild(line(`📁 ${root}/${f.name} — ${f.count} file(s)`, f.family));
             }
             if (loose) tree.appendChild(line(`📄 ${loose} file(s) directly in ${root}/`));
-            tree.appendChild(line(`✓ Scanned ${files.length} file(s) in ${names.length} sub-folder(s) of ${root}/.`, null, '#7ee787'));
+            tree.appendChild(line(`✓ Scanned ${files.length} file(s) in ${folders.length} sub-folder(s) of ${root}/.`, null, '#7ee787'));
         };
     </script>
 </body>
