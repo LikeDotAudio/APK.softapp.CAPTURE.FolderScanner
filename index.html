@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Folder Scanner & Library Classifier</title>
+    <link rel="stylesheet" href="/FrontEnd/shared/apk-palette.css">
+    <link rel="stylesheet" href="/APK:OS/vendor/apk-contracts/apk-tokens.css">
     <style>
+        /* Colours from the shared palette (WEB.Frontend-Assets /FrontEnd/shared/apk-palette.css,
+           brand values pinned to contracts/tokens/brand.json) -- none of this page's own. */
         :root {
-            --bg-color: #0e1217;
-            --panel-bg: #181e26;
-            --accent-color: #f4902c;
-            --text-color: #e6edf3;
-            --muted-text: #8b949e;
-            --border-color: #30363d;
+            --bg-color: var(--surface);
+            --panel-bg: var(--surface-raised);
+            --accent-color: var(--accent);
+            --text-color: var(--text);
+            --muted-text: var(--text-muted);
+            --border-color: var(--border);
         }
         body {
             margin: 0;
@@ -34,7 +38,7 @@
         }
         .header-icon {
             font-size: 36px;
-            background: rgba(244, 144, 44, 0.15);
+            background: var(--accent-tint);
             padding: 12px;
             border-radius: 12px;
             border: 1px solid var(--accent-color);
@@ -42,7 +46,7 @@
         .header-title {
             margin: 0;
             font-size: 24px;
-            color: #ffffff;
+            color: var(--text);
         }
         .header-subtitle {
             margin: 4px 0 0 0;
@@ -71,14 +75,14 @@
             padding: 10px 14px;
             border-radius: 6px;
             border: 1px solid var(--border-color);
-            background: #0d1117;
-            color: #ffffff;
+            background: var(--surface);
+            color: var(--text);
             font-size: 14px;
             box-sizing: border-box;
         }
         .btn {
             background-color: var(--accent-color);
-            color: #ffffff;
+            color: var(--on-accent);
             border: none;
             padding: 10px 20px;
             font-size: 14px;
@@ -94,7 +98,7 @@
             margin-top: 16px;
             font-family: monospace;
             font-size: 13px;
-            background: #0d1117;
+            background: var(--surface);
             padding: 12px;
             border-radius: 6px;
             border: 1px solid var(--border-color);
@@ -103,11 +107,11 @@
         }
         .file-item {
             padding: 4px 0;
-            color: #a5d6ff;
+            color: var(--text);
         }
         .badge {
             background: var(--accent-color);
-            color: #000;
+            color: var(--on-accent);
             font-weight: 700;
             padding: 2px 6px;
             border-radius: 4px;
@@ -176,7 +180,7 @@
                 tree.appendChild(line(`📁 ${root}/${f.name} — ${f.count} file(s)`, f.family));
             }
             if (loose) tree.appendChild(line(`📄 ${loose} file(s) directly in ${root}/`));
-            tree.appendChild(line(`✓ Scanned ${files.length} file(s) in ${folders.length} sub-folder(s) of ${root}/.`, null, '#7ee787'));
+            tree.appendChild(line(`✓ Scanned ${files.length} file(s) in ${folders.length} sub-folder(s) of ${root}/.`, null, 'var(--apk-state-good)'));
         };
     </script>
 </body>

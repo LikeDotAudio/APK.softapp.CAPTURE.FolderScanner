@@ -9,5 +9,4 @@ Ecosystem rules live in the APK.audio root's `Documentation/🏛Philosophy/` (So
 The principles of the code itself are kept where the code is: `SCANALYZER_SUITE/SCANALYZER.Like.audio/` (its own wiki).
 
 ## Where it falls short
-- The page's palette is still its own inline `:root` block (`index.html`), not the shared FrontEnd tokens — waiting on the shared palette stylesheet (WEB.Frontend-Assets).
 - Soft Apps Law 1 is met: `display.json` names `entry: index.html`, the page that does the work.

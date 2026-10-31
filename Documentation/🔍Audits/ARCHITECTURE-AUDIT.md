@@ -20,7 +20,7 @@ Sampled: every tracked file (`index.html`, `display.json`, README).
 |---|---|---|
 | Coupling & Cohesion | 2 | The page is self-contained (browser File API only) and reached by its own manifest; Scanalyzer's inbound symlink is the one tie left (handoff filed). |
 | Boundary Integrity | 3 | Nothing external to wrap; the page reads only what the user hands it. |
-| Duplication Control | 2 | Code copies were removed; the page still carries its own inline palette (waiting on the shared palette, W09). |
+| Duplication Control | 3 | Code copies were removed; colours come from the shared palette and the contract tokens. |
 | Testing & Contracts | 3 | `node --test tests/*.test.js` covers the counting rule; `display.json` names only what is there. |
 | Change management | 3 | `display.json` describes the page that is here; no dead topic or unused fields. |
 Score key: 3 meets the standard · 2 minor gaps · 1 significant gaps · 0 absent / violated.
@@ -29,4 +29,3 @@ Score key: 3 meets the standard · 2 minor gaps · 1 significant gaps · 0 absen
 1. **Good — duplication retired.** The [README](../../README.md) records that byte-identical Scanalyzer copies drifted twice (`ocr.ts`, `svgConverter.ts`) and were removed; it now points to the single originals.
 2. **Good — no fabrication.** [folderCount.js](../../folderCount.js) counts only the paths from `<input webkitdirectory>` and [index.html](../../index.html) renders with `textContent` (no HTML injection from file names).
 3. **Symlinked into another repo — waiting on SCANALYZER.Like.audio (handoff filed).** `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FolderScanner` still links this folder in; nothing here depends on it.
-4. **Local theme — waiting on foundation W09.** `index.html:8-15` declares `--bg-color`, `--accent-color` etc. with hex literals; the shared `apk-palette.css` is not published yet.
