@@ -26,7 +26,6 @@ Until 2026-10-30 this repository held byte-identical copies of Scanalyzer source
 Nothing here publishes on the bus.
 
 * **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.CAPTURE.FolderScanner
-* **Also linked as**: The Scanalyzer repo still links this folder in as the symlink `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FolderScanner`. That link is Scanalyzer's to remove (handoff filed 2026-10-30); this page needs no other repo's path — the Launch Pad reaches it by its own `display.json`.
 
 ## 📚 Documentation
 The wiki — principles, architecture, delivery — starts at [Documentation/README.md](Documentation/README.md).
