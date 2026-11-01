@@ -17,3 +17,6 @@ Repository: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.FolderScanner`
 - **No dependency on Scanalyzer's path** — the Launch Pad reaches this page through its own `display.json`; README/ARCHITECTURE name Scanalyzer's `01_CAPTURES/CAPTURE.FolderScanner` symlink as Scanalyzer's to remove (handoff filed to SCANALYZER.Like.audio).
 - **Colours from the shared palette** (also SDK/contracts **WS-07** hard-coded accent) — `index.html` links `/FrontEnd/shared/apk-palette.css` (W09) and `/APK:OS/vendor/apk-contracts/apk-tokens.css`; its local names map onto `--surface`, `--surface-raised`, `--accent`, `--accent-tint`, `--on-accent`, `--text`, `--text-muted`, `--border`, and the done line uses `--apk-state-good`. No hex left in the page (`grep '#[0-9a-f]{6}' index.html` → 0; no `#f4902c`, no `rgba(244,144,44…)`). It now also follows a light OS theme (the shared palette's `prefers-color-scheme`).
 - **No inbound symlink** (final round) — SCANALYZER.Like.audio removed `01_CAPTURES/CAPTURE.FolderScanner` (handoff done, SCANALYZER 1dc4f43); README/ARCHITECTURE no longer mention it and nothing outside this repo depends on its path.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
