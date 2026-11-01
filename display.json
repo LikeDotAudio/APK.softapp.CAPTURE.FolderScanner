@@ -2,8 +2,8 @@
   "id": "SCANALIZER_Extractor_FolderScanner",
   "name": "Folder Scanner",
   "icon": "🔍",
-  "group": "Scanalyzer",
-  "subGroup": "1 · Scan",
+  "group": "Ingest and Capture",
+  "subGroup": "Folder Scanner",
   "stage": "10",
   "entry": "index.html",
   "description": "A browser-side sub-folder counter: pick a folder and it lists each sub-folder with its file count, badged by family prefix (CAPTURE.OCR -> CAPTURE). Reads only the files you hand it, writes nothing, talks to nothing. The real folder scanner, file sorter and sidecar tools live in SCANALYZER.Like.audio."
