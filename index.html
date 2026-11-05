@@ -154,6 +154,7 @@
         const tree = document.getElementById('results-tree');
         const SDK = window.APKSoftapp;
 
+        if (SDK) SDK.inheritTheme();   // framed in an OS window: wear the desk's --apk-* tokens
         if (SDK) SDK.describe({
             name: 'Folder Scanner',
             does: 'Counts the files in each first-level sub-folder of a folder you pick, in the browser. Nothing is uploaded.',
