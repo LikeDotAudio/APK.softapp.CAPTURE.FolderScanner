@@ -144,12 +144,34 @@
             </div>
         </div>
     </div>
+    <script src="./vendor/apk-contracts/apk-contracts.global.js"></script>
+    <script src="./vendor/apk-softapp/apk-softapp.js"></script>
     <script src="folderCount.js"></script>
     <script>
         // Refusal over fabrication: every line below is counted from the files the user picked.
         const input = document.getElementById('scan-dir');
         const button = document.getElementById('start-scan-btn');
         const tree = document.getElementById('results-tree');
+        const SDK = window.APKSoftapp;
+
+        if (SDK) SDK.describe({
+            name: 'Folder Scanner',
+            does: 'Counts the files in each first-level sub-folder of a folder you pick, in the browser. Nothing is uploaded.',
+            inputs: [{ name: 'Folder', from: 'the "Folder to scan" picker (the browser lists its files; nothing leaves the page)', kind: 'file' }],
+            outputs: [{ name: 'Discovered folders', to: 'the list on this page: one line per sub-folder, its file count and its family badge (name before the first dot)' }],
+            controls: [
+                { name: 'Folder to scan', how: 'Choose a folder; the browser may ask you to confirm the upload of its listing' },
+                { name: 'Start Directory Scan', how: 'Click to count the picked folder (enabled once a folder with files is chosen)' }
+            ],
+            problems: ['unsupported_browser', 'permission_denied', 'bad_input']
+        });
+
+        // A browser without folder picking hands back single files: say so instead of a wrong count.
+        if (SDK && !('webkitdirectory' in input)) {
+            SDK.showProblem('unsupported_browser', { into: tree, subject: 'folder picker',
+                detail: 'this browser cannot pick a whole folder (no webkitdirectory)',
+                fix: ['Open this page in Chrome, Edge or Firefox, which can pick a folder.'] });
+        }
 
         function line(text, badge, color) {
             const div = document.createElement('div');
@@ -165,7 +187,16 @@
             return div;
         }
 
-        input.addEventListener('change', () => { button.disabled = input.files.length === 0; });
+        input.addEventListener('change', () => {
+            button.disabled = input.files.length === 0;
+            // An empty folder, or a pick the user cancelled at the browser's "upload?" prompt, hands back nothing.
+            if (input.files.length === 0 && SDK) {
+                SDK.showProblem('bad_input', { into: tree, subject: 'folder picker',
+                    detail: 'the picked folder handed the page no files',
+                    fix: ['Pick a folder that has files in it (an empty folder lists nothing).',
+                          'If the browser asked "Upload files to this site?", answer Upload: the listing stays in this page.'] });
+            }
+        });
 
         button.onclick = function() {
             const files = Array.from(input.files);
@@ -175,7 +206,15 @@
                 return;
             }
             // webkitRelativePath = "<picked>/<sub>/.../<file>": counted by folderCount.js
-            const { root, folders, loose } = FolderCount.countFolders(files.map(f => f.webkitRelativePath));
+            const paths = files.map(f => f.webkitRelativePath);
+            if (paths.some(p => !p) && SDK) {
+                // Single files, not a folder: there is no sub-folder to count them under.
+                SDK.showProblem('bad_input', { into: tree, subject: files[0] && files[0].name,
+                    detail: 'the picker handed back single files, not a folder',
+                    fix: ['Use the "Folder to scan" picker to choose a folder, not individual files.'] });
+                return;
+            }
+            const { root, folders, loose } = FolderCount.countFolders(paths);
             for (const f of folders) {
                 tree.appendChild(line(`📁 ${root}/${f.name} — ${f.count} file(s)`, f.family));
             }
