@@ -18,5 +18,14 @@ Repository: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.FolderScanner`
 - **Colours from the shared palette** (also SDK/contracts **WS-07** hard-coded accent) — `index.html` links `/FrontEnd/shared/apk-palette.css` (W09) and `/APK:OS/vendor/apk-contracts/apk-tokens.css`; its local names map onto `--surface`, `--surface-raised`, `--accent`, `--accent-tint`, `--on-accent`, `--text`, `--text-muted`, `--border`, and the done line uses `--apk-state-good`. No hex left in the page (`grep '#[0-9a-f]{6}' index.html` → 0; no `#f4902c`, no `rgba(244,144,44…)`). It now also follows a light OS theme (the shared palette's `prefers-color-scheme`).
 - **No inbound symlink** (final round) — SCANALYZER.Like.audio removed `01_CAPTURES/CAPTURE.FolderScanner` (handoff done, SCANALYZER 1dc4f43); README/ARCHITECTURE no longer mention it and nothing outside this repo depends on its path.
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`256b8b9`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`4059539`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`d75dc20`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`770ce4c`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
