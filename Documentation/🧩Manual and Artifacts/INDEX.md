@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — CAPTURE.FolderScanner |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.CAPTURE.FolderScanner — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — CAPTURE.FolderScanner |
 <!-- /wiki:index -->
