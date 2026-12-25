@@ -2,11 +2,16 @@
 
 Ecosystem rules live in the APK.audio root's `Documentation/🏛Philosophy/` (Soft Apps laws in `Soft Apps/`).
 
+← [Wiki home](../README.md)
+
 | Principle | Kept by |
 |---|---|
-| **No second copy** (Soft Apps Law 3). This repository used to republish Scanalyzer files that were compiled only in the Scanalyzer; they drifted. It now holds only a pointer to the originals. | `README.md`; the copies were removed under LOOSE-capture-capture-document |
-
-The principles of the code itself are kept where the code is: `SCANALYZER_SUITE/SCANALYZER.Like.audio/` (its own wiki).
+| **No second copy** (Soft Apps Law 3). The retired Scanalyzer copies are gone. | `README.md`; LOOSE-capture-capture-document |
+| **A folder is an entry point** (Soft Apps Law 1). | `display.json` `entry: index.html` |
+| **Count, do not guess.** | `folderCount.js`; `tests/folderCount.test.js` |
+| **The counting rule has no DOM**, so Node can test it. | `folderCount.js` export |
+| **Say what failed.** An unsupported browser or a bad pick shows a problem card. | `index.html:170-215` |
+| **Follow the desk theme** when framed in an OS window. | `index.html:157` `SDK.inheritTheme()` |
 
 ## Where it falls short
-- Soft Apps Law 1 is met: `display.json` names `entry: index.html`, the page that does the work.
+The subtitle on the page names `main.rs` and `sidecar_generator.py`. These files are not in this repository; they are in SCANALYZER.Like.audio.
